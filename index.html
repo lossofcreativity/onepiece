@@ -2,187 +2,457 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>One Piece Episode Filter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>StreamFlix · download</title>
+  <!-- Font & minimal icons (optional) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    :root {
-      --bg-main: #0f0f12;
-      --bg-surface: #1a1a22;
-      --bg-button: #252530;
-      --bg-active: #313142;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent: #6366f1;
-      --radius: 12px;
-    }
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f6fa;
+      min-height: 100vh;
       display: flex;
+      align-items: center;
       justify-content: center;
-      padding: 24px 16px;
-    }
-
-    /* Container setup */
-    .filter-container {
-      width: 100%;
-      max-width: 480px; /* Perfect sizing for mobile screens */
-      background: var(--bg-surface);
       padding: 20px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     }
 
-    .header-section {
-      margin-bottom: 20px;
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 36px;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12), 0 8px 24px -6px rgba(0, 0, 0, 0.05);
+      padding: 32px 24px 28px;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
-    .title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .header i {
+      font-size: 28px;
+      color: #1e293b;
+      background: #eef2f6;
+      padding: 10px;
+      border-radius: 18px;
     }
 
-    /* Responsive Grid layout */
-    .range-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      gap: 10px;
-      max-height: 400px; /* Prevents infinite scrolling on long lists */
-      overflow-y: auto;  /* Allows scrolling inside the component if needed */
-      padding-right: 4px;
+    .header h1 {
+      font-size: 24px;
+      font-weight: 620;
+      letter-spacing: -0.3px;
+      color: #0b1a2b;
+      margin-left: 4px;
     }
 
-    /* Custom scrollbar for a clean look */
-    .range-grid::-webkit-scrollbar {
-      width: 6px;
-    }
-    .range-grid::-webkit-scrollbar-thumb {
-      background: var(--bg-button);
-      border-radius: 10px;
+    .header span {
+      background: #eef2f6;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e293b;
+      margin-left: auto;
+      white-space: nowrap;
     }
 
-    /* Mobile-optimized touch buttons */
-    .range-btn {
-      background: var(--bg-button);
-      color: var(--text-main);
-      border: 1px solid transparent;
-      border-radius: var(--radius);
-      padding: 14px 8px; 
-      font-size: 0.95rem;
-      font-weight: 600;
+    .video-preview {
+      background: #eaf0f6;
+      border-radius: 28px;
+      padding: 16px 12px 12px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .video-icon {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #d9e2ec;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #334e68;
+      gap: 6px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .video-icon i {
+      font-size: 40px;
+      opacity: 0.6;
+    }
+
+    .video-icon .badge {
+      background: rgba(0,0,0,0.04);
+      padding: 6px 18px;
+      border-radius: 60px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f3a57;
+      letter-spacing: 0.2px;
+    }
+
+    .file-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      width: 100%;
+      padding: 0 6px;
+    }
+
+    .file-info .name {
+      font-weight: 530;
+      font-size: 16px;
+      color: #0b1e2f;
+      background: rgba(255,255,255,0.5);
+      padding: 4px 14px 4px 10px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .file-info .name i {
+      font-size: 14px;
+      color: #3b5a7a;
+    }
+
+    .file-info .size {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      padding: 4px 16px;
+      border-radius: 60px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f3a57;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+    }
+
+    .download-section {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .primary-btn {
+      background: #0b1e2f;
+      border: none;
+      padding: 18px 20px;
+      border-radius: 80px;
+      color: white;
+      font-size: 19px;
+      font-weight: 550;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 6px 14px rgba(11, 30, 47, 0.20);
+      transition: all 0.15s ease;
       cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: background 0.2s ease, transform 0.1s ease, border-color 0.2s ease;
+      width: 100%;
+      letter-spacing: -0.2px;
     }
 
-    /* Active Selection Style */
-    .range-btn.active {
-      background: var(--bg-active);
-      border-color: var(--accent);
-      color: #fff;
+    .primary-btn i {
+      font-size: 22px;
+      color: #b6cdff;
     }
 
-    /* Physical press feedback for mobile */
-    .range-btn:active {
+    .primary-btn:active {
+      transform: scale(0.97);
+      background: #142f44;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    .secondary-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .secondary-btn {
+      background: #f1f5f9;
+      border: 1px solid #dce3ec;
+      padding: 14px 16px;
+      border-radius: 60px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1e3a5a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 120px;
+      transition: 0.1s ease;
+      cursor: pointer;
+      background: #f8faff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .secondary-btn i {
+      font-size: 18px;
+      color: #2a4b6e;
+    }
+
+    .secondary-btn:active {
+      background: #e6edf6;
       transform: scale(0.96);
     }
 
-    /* Output console box for demo purposes */
-    .output-box {
-      margin-top: 20px;
-      background: var(--bg-main);
-      padding: 12px;
-      border-radius: 8px;
-      font-family: monospace;
-      font-size: 0.85rem;
-      color: #10b981;
-      border-left: 3px solid #10b981;
+    .meta-note {
+      margin-top: 28px;
+      background: #f2f7fe;
+      padding: 12px 18px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #1d3a57;
+      font-size: 14px;
+      font-weight: 460;
+      border: 1px solid #dce7f3;
+    }
+
+    .meta-note i {
+      color: #2d5f82;
+      font-size: 16px;
+    }
+
+    .meta-note a {
+      color: #0b1e2f;
+      font-weight: 530;
+      text-decoration: none;
+      border-bottom: 1px dashed #9bb7d4;
+    }
+
+    .quality-tag {
+      background: #cbddee;
+      padding: 4px 14px;
+      border-radius: 60px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0b1e2f;
+      letter-spacing: 0.3px;
+      margin-left: 6px;
+    }
+
+    /* Mobile fine-tune */
+    @media (max-width: 480px) {
+      .card { padding: 22px 16px 24px; }
+      .header h1 { font-size: 21px; }
+      .primary-btn { font-size: 17px; padding: 16px 18px; }
     }
   </style>
 </head>
 <body>
-
-  <div class="filter-container">
-    <div class="header-section">
-      <h2 class="title">One Piece</h2>
-      <span class="subtitle">Select Episode Range</span>
+  <div class="card">
+    <!-- header -->
+    <div class="header">
+      <i class="fas fa-play-circle"></i>
+      <h1>StreamFlix</h1>
+      <span> <i class="fas fa-arrow-down" style="margin-right: 4px;"></i> 1-Latest</span>
     </div>
 
-    <!-- The buttons are generated automatically by JavaScript below -->
-    <div class="range-grid" id="rangeGrid"></div>
+    <!-- video preview -->
+    <div class="video-preview">
+      <div class="video-icon">
+        <i class="fas fa-film"></i>
+        <div class="badge"><i class="fas fa-check-circle" style="margin-right: 6px; color: #1a6b3b;"></i> available · 1080p</div>
+      </div>
+      <div class="file-info">
+        <div class="name">
+          <i class="fas fa-file-video"></i> ope814.mkv
+        </div>
+        <div class="size">
+          <i class="fas fa-database" style="margin-right: 4px;"></i> 1.2 GB
+        </div>
+      </div>
+    </div>
 
-    <div class="output-box" id="outputBox">
-      Selected Range: Active pad values will show here...
+    <!-- download area -->
+    <div class="download-section">
+      <!-- main download button: direct to the URL -->
+      <a href="https://cf.streamflixserver.site/tv/onepece/s0/ope814.mkv" 
+         download 
+         target="_blank" 
+         rel="noopener noreferrer"
+         style="text-decoration: none; display: block;">
+        <button class="primary-btn" id="downloadBtn">
+          <i class="fas fa-cloud-download-alt"></i> Download now
+          <i class="fas fa-chevron-right" style="font-size: 16px; opacity: 0.7;"></i>
+        </button>
+      </a>
+
+      <!-- secondary actions: copy / share -->
+      <div class="secondary-row">
+        <button class="secondary-btn" id="copyLinkBtn">
+          <i class="fas fa-link"></i> Copy link
+        </button>
+        <button class="secondary-btn" id="shareBtn">
+          <i class="fas fa-share-alt"></i> Share
+        </button>
+      </div>
+    </div>
+
+    <!-- meta info / latest available -->
+    <div class="meta-note">
+      <i class="fas fa-arrow-circle-right"></i>
+      <span>Latest available: <strong>ope814.mkv</strong> </span>
+      <span class="quality-tag">1-Latest</span>
     </div>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const grid = document.getElementById('rangeGrid');
-      const output = document.getElementById('outputBox');
-      
-      const maxEpisodes = 1150; // Dynamic coverage for the anime length
-      const step = 50;          // Chunk size per block
-      
-      // Helper function to pad numbers to 4 digits (e.g., 5 -> 0005)
-      const formatEp = (num) => String(num).padStart(4, '0');
+    (function() {
+      // ----- CONFIG -----
+      const VIDEO_URL = 'https://cf.streamflixserver.site/tv/onepece/s0/ope814.mkv';
+      const FILENAME = 'ope814.mkv';
 
-      // 1. Automatically generate the 0-50 blocks loops
-      let htmlContent = '';
-      for (let i = 1; i <= maxEpisodes; i += step) {
-        const start = i === 1 ? 0 : i; // Force start from 0000/0001 format natively
-        const end = Math.min(i + step - 1, maxEpisodes);
-        
-        const startPadded = formatEp(start);
-        const endPadded = formatEp(end);
+      // DOM elements
+      const downloadBtn = document.getElementById('downloadBtn');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const shareBtn = document.getElementById('shareBtn');
 
-        htmlContent += `
-          <button class="range-btn" data-min="${startPadded}" data-max="${endPadded}">
-            ${start}-${end}
-          </button>
-        `;
+      // ----- Helper: copy to clipboard -----
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => {
+              // subtle feedback
+              const original = copyLinkBtn.innerHTML;
+              copyLinkBtn.innerHTML = `<i class="fas fa-check"></i> Copied!`;
+              setTimeout(() => {
+                copyLinkBtn.innerHTML = original;
+              }, 1800);
+            })
+            .catch(() => {
+              fallbackCopy(text);
+            });
+        } else {
+          fallbackCopy(text);
+        }
       }
-      grid.innerHTML = htmlContent;
 
-      // Set the very first item as active on start
-      const firstBtn = grid.querySelector('.range-btn');
-      if (firstBtn) firstBtn.classList.add('active');
+      function fallbackCopy(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          const original = copyLinkBtn.innerHTML;
+          copyLinkBtn.innerHTML = `<i class="fas fa-check"></i> Copied!`;
+          setTimeout(() => {
+            copyLinkBtn.innerHTML = original;
+          }, 1800);
+        } catch (err) {
+          alert('Unable to copy. Please manually copy the link:\n' + text);
+        }
+        document.body.removeChild(textArea);
+      }
 
-      // 2. Handle Tap/Click Actions
-      grid.addEventListener('click', (e) => {
-        const btn = e.target.closest('.range-btn');
-        if (!btn) return;
+      // ----- Share (Web Share API) -----
+      function shareVideo() {
+        if (navigator.share) {
+          navigator.share({
+            title: 'One Piece · ope814.mkv',
+            text: 'Download One Piece episode (ope814.mkv) from StreamFlix',
+            url: VIDEO_URL,
+          }).catch((err) => {
+            if (err.name !== 'AbortError') {
+              // fallback: copy link if share fails
+              copyToClipboard(VIDEO_URL);
+            }
+          });
+        } else {
+          // fallback: copy link
+          copyToClipboard(VIDEO_URL);
+          // also show a small toast-like message (via button text)
+          const original = shareBtn.innerHTML;
+          shareBtn.innerHTML = `<i class="fas fa-link"></i> Link copied`;
+          setTimeout(() => {
+            shareBtn.innerHTML = original;
+          }, 2000);
+        }
+      }
 
-        // Visual State Switching
-        grid.querySelector('.range-btn.active')?.classList.remove('active');
-        btn.classList.add('active');
-
-        // Grab values saved as 4-digit strings
-        const minEpisode = btn.dataset.min;
-        const maxEpisode = btn.dataset.max;
-
-        // Display results or pass them into your application logic
-        output.innerText = `API query ready: ep_start=${minEpisode} & ep_end=${maxEpisode}`;
+      // ----- Event listeners -----
+      // 1. Download button: already handled by <a> with download attribute
+      //    but we can add an extra click tracker (optional)
+      downloadBtn.addEventListener('click', function(e) {
+        // the anchor will handle the download; we just give a tiny feedback
+        // but we don't prevent default, because the <a> is doing the job
+        // we just change button text temporarily (optional)
+        const originalText = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Starting...`;
+        setTimeout(() => {
+          downloadBtn.innerHTML = originalText;
+        }, 2500);
+        // the download continues natively
       });
-    });
-  </script>
 
+      // 2. Copy link
+      copyLinkBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        copyToClipboard(VIDEO_URL);
+      });
+
+      // 3. Share
+      shareBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        shareVideo();
+      });
+
+      // (optional) if user clicks on the meta-note "latest" – just copy
+      const metaNote = document.querySelector('.meta-note');
+      if (metaNote) {
+        metaNote.style.cursor = 'default';
+        // you can add a small hint: double click copies the filename
+        metaNote.addEventListener('dblclick', function() {
+          copyToClipboard(FILENAME);
+        });
+      }
+
+      // 4. Also allow long-press or tap on the card to show info (just for modern ux)
+      // not needed, but we add a small "tap to copy filename" on the file name
+      const fileNameDiv = document.querySelector('.file-info .name');
+      if (fileNameDiv) {
+        fileNameDiv.style.cursor = 'pointer';
+        fileNameDiv.addEventListener('click', function(e) {
+          e.stopPropagation();
+          copyToClipboard(FILENAME);
+          // visual feedback
+          const orig = fileNameDiv.innerHTML;
+          fileNameDiv.innerHTML = `<i class="fas fa-check-circle"></i> filename copied`;
+          setTimeout(() => {
+            fileNameDiv.innerHTML = orig;
+          }, 1500);
+        });
+      }
+
+      console.log('✅ StreamFlix download ready. URL:', VIDEO_URL);
+    })();
+  </script>
 </body>
 </html>
